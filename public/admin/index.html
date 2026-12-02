@@ -5,10 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>Al Aire — Panel de Redacción (Decap CMS)</title>
-    <link rel="icon" type="image/jpeg" href="https://i.imgur.com/gIS4ya6.jpeg" />
+    <link rel="icon" type="image/jpeg" href="/logo-alaire.jpg" />
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body>
+    <div
+      id="git-gateway-alert"
+      style="display:none;max-width:680px;margin:20px auto 0;padding:16px 20px;border-radius:12px;background:#fff8eb;border:1px solid #f59e0b;color:#1e293b;font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5;position:relative;z-index:9999;"
+    >
+      <strong style="display:block;margin-bottom:6px;color:#92400e;">
+        Falta activar Git Gateway en Netlify para guardar cambios en GitHub
+      </strong>
+      <p style="margin:0 0 10px;">
+        Netlify Identity ya está activo, pero el servicio <code>/.netlify/git/settings</code> devolvió error 404.
+        Entra a tu panel de Netlify en <strong>Site configuration → Identity → Services → Git Gateway</strong> y haz clic en <strong>Enable Git Gateway</strong>.
+      </p>
+      <button
+        type="button"
+        onclick="if(window.netlifyIdentity){window.netlifyIdentity.open();}"
+        style="background:#081229;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:13px;"
+      >
+        Probar inicio de sesión (Netlify Identity)
+      </button>
+    </div>
+
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
     <script>
       if (window.netlifyIdentity) {
@@ -20,6 +40,15 @@
           }
         });
       }
+
+      fetch('/.netlify/git/settings')
+        .then(function (res) {
+          if (res.status === 404) {
+            var el = document.getElementById('git-gateway-alert');
+            if (el) el.style.display = 'block';
+          }
+        })
+        .catch(function () {});
     </script>
   </body>
 </html>
