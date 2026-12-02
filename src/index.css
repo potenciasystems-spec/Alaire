@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-navy: #081229;
+  --color-brand-cream: #FAF4EE;
+  --color-wave-cyan: #00D2D3;
+  --color-wave-blue: #0057FF;
+  --color-wave-purple: #6C00FF;
+  --color-wave-magenta: #FF007A;
+  --color-wave-amber: #FFB800;
+  --color-live-pulse: #FF007A;
+
+  --color-light-primary: #081229;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #111B32;
+  --color-light-on-primary-container: #DAE2FF;
+  --color-light-secondary: #0042C7;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #DCE1FF;
+  --color-light-on-secondary-container: #001550;
+  --color-light-tertiary: #BB0058;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFD9E0;
+  --color-light-on-tertiary-container: #3F0019;
+  --color-light-error: #BA1A1A;
+  --color-light-surface: #FAF8F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F6F3F5;
+  --color-light-surface-container: #F0EDEF;
+  --color-light-on-surface: #1B1B1D;
+  --color-light-on-surface-variant: #45464D;
+  --color-light-outline: #76777E;
+  --color-light-outline-variant: #C6C6CE;
+
+  --color-dark-primary: #BDC6E5;
+  --color-dark-on-primary: #081229;
+  --color-dark-secondary: #B6C4FF;
+  --color-dark-secondary-container: #003AB2;
+  --color-dark-on-secondary-container: #DCE1FF;
+  --color-dark-tertiary: #FFB1C3;
+  --color-dark-tertiary-container: #3F0019;
+  --color-dark-on-tertiary-container: #FFD9E0;
+  --color-dark-surface: var(--custom-dark-surface, #0D1322);
+  --color-dark-surface-container-lowest: var(--custom-dark-card, #081229);
+  --color-dark-surface-container-low: var(--custom-dark-elevated, #111B32);
+  --color-dark-surface-container: var(--custom-dark-elevated-2, #18223C);
+  --color-dark-on-surface: var(--custom-dark-text, #F3F0F2);
+  --color-dark-on-surface-variant: var(--custom-dark-muted, #C6C6CE);
+  --color-dark-outline: #8790AD;
+  --color-dark-outline-variant: var(--custom-dark-border, #3D4660);
+
+  --font-headline: "Rubik", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+:root {
+  --reader-font-size: 16px;
+  --custom-dark-surface: #0D1322;
+  --custom-dark-card: #111B32;
+  --custom-dark-elevated: #18223C;
+  --custom-dark-elevated-2: #202B48;
+  --custom-dark-text: #F3F0F2;
+  --custom-dark-muted: #C6C6CE;
+  --custom-dark-border: #303A56;
+}
+
+html.dark[data-dark-tone="oled"] {
+  --custom-dark-surface: #04060A;
+  --custom-dark-card: #0A0D14;
+  --custom-dark-elevated: #111622;
+  --custom-dark-elevated-2: #181F2F;
+  --custom-dark-text: #F7F8FA;
+  --custom-dark-muted: #B8C0D2;
+  --custom-dark-border: #252C3D;
+}
+
+html.dark[data-dark-tone="sepia"] {
+  --custom-dark-surface: #171411;
+  --custom-dark-card: #1F1B17;
+  --custom-dark-elevated: #28231D;
+  --custom-dark-elevated-2: #322C25;
+  --custom-dark-text: #F2ECE4;
+  --custom-dark-muted: #C9BFB2;
+  --custom-dark-border: #3F372E;
+}
+
+html.dark[data-contrast="high"] {
+  --custom-dark-text: #FFFFFF;
+  --custom-dark-muted: #E2E6F0;
+  --custom-dark-border: #556285;
+}
+
+.reader-prose {
+  font-size: var(--reader-font-size, 16px);
+  line-height: 1.75;
+}
+
+@keyframes ticker-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee 48s linear infinite;
+}
+
+.ticker-track:hover,
+.ticker-track:focus-within,
+.ticker-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* ====== LIVE BROADCAST & DYNAMIC PAGE ANIMATIONS ====== */
+@keyframes blobFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(26px, -30px, 0) scale(1.1); }
+  66% { transform: translate3d(-20px, 22px, 0) scale(0.95); }
+}
+
+.live-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.22;
+  pointer-events: none;
+  animation: blobFloat 18s ease-in-out infinite;
+}
+
+@keyframes eqBarBounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBarBounce 0.9s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) { animation-delay: 0.15s; }
+.eq-bar:nth-child(3) { animation-delay: 0.3s; }
+.eq-bar:nth-child(4) { animation-delay: 0.45s; }
+.eq-bar:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes liveProgressSlide {
+  0% { transform: scaleX(0.08); }
+  100% { transform: scaleX(0.98); }
+}
+
+.live-progress-bar {
+  transform-origin: left;
+  animation: liveProgressSlide 90s linear infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 122, 0.55); }
+  70% { box-shadow: 0 0 0 12px rgba(255, 0, 122, 0); }
+}
+
+.live-glow-dot {
+  animation: glowPulse 2.2s infinite;
+}
+
+@keyframes playBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.play-beat {
+  animation: playBeat 2.4s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+@keyframes shimmerFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.shimmer-strip {
+  background: linear-gradient(90deg, #00D2D3, #0057FF, #6C00FF, #FF007A, #FFB800, #00D2D3);
+  background-size: 200% 100%;
+  animation: shimmerFlow 7s linear infinite;
+}
+
+@keyframes popInCard {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pop-in-card {
+  animation: popInCard 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .live-blob,
+  .eq-bar,
+  .live-progress-bar,
+  .live-glow-dot,
+  .play-beat,
+  .float-gentle,
+  .shimmer-strip,
+  .pop-in-card {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "com-1",
+      "name": "Mariscos La Escollera",
+      "category": "Restaurantes",
+      "zone": "Malecón Costero",
+      "city": "Coatzacoalcos",
+      "description": "Cocina costeña tradicional frente al mar, cócteles y pescado a la talla.",
+      "contact": "921 100 2233",
+      "featured": true
+    },
+    {
+      "id": "com-2",
+      "name": "Café Corazón de Altura",
+      "category": "Restaurantes",
+      "zone": "Centro",
+      "city": "Minatitlán",
+      "description": "Café orgánico veracruzano de especialidad, pan artesanal y desayunos.",
+      "contact": "922 201 4455",
+      "featured": true
+    },
+    {
+      "id": "com-3",
+      "name": "Mercado Creativo del Sur",
+      "category": "Comercios",
+      "zone": "Col. Petrolera",
+      "city": "Coatzacoalcos",
+      "description": "Tiendas locales, diseño independiente, artesanía y productos regionales.",
+      "contact": "921 312 8899",
+      "featured": true
+    },
+    {
+      "id": "com-4",
+      "name": "Imprenta y Diseño Istmo",
+      "category": "Comercios",
+      "zone": "Zona Centro",
+      "city": "Acayucan",
+      "description": "Material publicitario, empaques y papelería para comercios de la región.",
+      "contact": "924 115 6677",
+      "featured": false
+    },
+    {
+      "id": "com-5",
+      "name": "Visual Production Studio",
+      "category": "Servicios",
+      "zone": "Zona Norte",
+      "city": "Coatzacoalcos",
+      "description": "Producción audiovisual profesional, podcasts, streaming y campañas digitales.",
+      "contact": "921 450 1122",
+      "featured": true
+    },
+    {
+      "id": "com-6",
+      "name": "Clínica Dental Puerto Salud",
+      "category": "Servicios",
+      "zone": "Av. Universidad",
+      "city": "Coatzacoalcos",
+      "description": "Atención odontológica integral con horarios extendidos y urgencias.",
+      "contact": "921 220 3344",
+      "featured": false
+    },
+    {
+      "id": "com-7",
+      "name": "Festival Gastronómico del Golfo",
+      "category": "Eventos",
+      "zone": "Parque Independencia",
+      "city": "Coatzacoalcos",
+      "description": "Muestra culinaria regional, música en vivo y pabellón de emprendedores este sábado.",
+      "contact": "Entrada libre",
+      "featured": true
+    },
+    {
+      "id": "com-8",
+      "name": "Feria de Emprendedores del Istmo",
+      "category": "Eventos",
+      "zone": "Parque Central",
+      "city": "Minatitlán",
+      "description": "Expo familiar con más de 40 marcas locales y presentaciones acústicas.",
+      "contact": "16:00 a 21:00 hrs",
+      "featured": false
+    }
+  ]
+}

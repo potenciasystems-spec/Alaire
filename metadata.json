@@ -1,0 +1,6 @@
+{
+  "name": "Al Aire",
+  "description": "Plataforma multimedia 24/7, noticias regionales y voz ciudadana de Coatzacoalcos y el sureste de Veracruz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

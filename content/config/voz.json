@@ -1,0 +1,59 @@
+{
+  "reports": [
+    {
+      "id": "rep-1",
+      "zone": "Puente Coatza I",
+      "municipality": "Coatzacoalcos",
+      "category": "Tráfico y Vías",
+      "description": "Circulación continua en ambos carriles hacia Villa Allende y zona industrial.",
+      "timeLabel": "Hace 6 min",
+      "confirmations": 18,
+      "x": 62,
+      "y": 38
+    },
+    {
+      "id": "rep-2",
+      "zone": "Av. Universidad · Col. Petrolera",
+      "municipality": "Coatzacoalcos",
+      "category": "Tráfico y Vías",
+      "description": "Obra vial con reducción a un carril frente a plaza comercial. Tomar Av. Las Palmas como alterna.",
+      "timeLabel": "Hace 14 min",
+      "confirmations": 9,
+      "x": 42,
+      "y": 29
+    },
+    {
+      "id": "rep-3",
+      "zone": "Malecón Costero",
+      "municipality": "Coatzacoalcos",
+      "category": "Clima",
+      "description": "Cielo despejado, brisa moderada de 18 km/h y tránsito ligero en todo el bulevar.",
+      "timeLabel": "Hace 22 min",
+      "confirmations": 12,
+      "x": 54,
+      "y": 19
+    },
+    {
+      "id": "rep-4",
+      "zone": "Centro de Minatitlán",
+      "municipality": "Minatitlán",
+      "category": "Eventos",
+      "description": "Feria de emprendedores y productores locales abierta hasta las 20:00 hrs en el parque central.",
+      "timeLabel": "Hace 35 min",
+      "confirmations": 15,
+      "x": 28,
+      "y": 64
+    },
+    {
+      "id": "rep-5",
+      "zone": "Zona Centro Acayucan",
+      "municipality": "Acayucan",
+      "category": "Servicios",
+      "description": "Mantenimiento programado de red hidráulica concluido; servicio restablecido con presión normal.",
+      "timeLabel": "Hace 48 min",
+      "confirmations": 7,
+      "x": 16,
+      "y": 78
+    }
+  ]
+}

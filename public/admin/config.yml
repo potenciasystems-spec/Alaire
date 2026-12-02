@@ -1,0 +1,241 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+locale: es
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "noticias"
+    label: "Noticias y Artículos"
+    label_singular: "Noticia"
+    folder: "content/noticias"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{category}} · {{municipality}})"
+    sortable_fields: ["publishedAt", "title", "category"]
+    fields:
+      - { label: "Titular", name: "title", widget: "string", required: true }
+      - label: "Categoría"
+        name: "category"
+        widget: "select"
+        options:
+          - "Última Hora"
+          - "Noticias"
+          - "Blog Regional"
+          - "Cultura y Sabor"
+        default: "Noticias"
+      - label: "Municipio / Zona"
+        name: "municipality"
+        widget: "select"
+        options:
+          - "Coatzacoalcos"
+          - "Minatitlán"
+          - "Acayucan"
+          - "Sureste de Veracruz"
+        default: "Coatzacoalcos"
+      - label: "Fecha y Hora de Publicación"
+        name: "publishedAt"
+        widget: "datetime"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm"
+      - label: "Noticia Urgente (Alerta Push)"
+        name: "isUrgent"
+        widget: "boolean"
+        default: false
+        hint: "Activa esto para resaltar en Última Hora y disparar alertas push."
+      - label: "Destacada en Portada"
+        name: "featured"
+        widget: "boolean"
+        default: false
+      - { label: "Autor / Reportero", name: "author", widget: "string", default: "Redacción Al Aire" }
+      - { label: "Tiempo de lectura", name: "readTime", widget: "string", default: "3 min lectura" }
+      - { label: "Imagen de portada (opcional si pegas YouTube)", name: "coverImage", widget: "image", required: false }
+      - label: "Liga de Video de YouTube (opcional)"
+        name: "videoUrl"
+        widget: "string"
+        required: false
+        hint: "Pega aquí el enlace de YouTube (ej. https://www.youtube.com/watch?v=... o https://youtu.be/...)."
+      - label: "Texto resumen (se muestra en la barra de Última Hora)"
+        name: "excerpt"
+        widget: "text"
+        required: true
+      - { label: "Etiquetas", name: "tags", widget: "list", default: ["Coatzacoalcos", "Sureste"] }
+      - { label: "Contenido completo de la nota", name: "body", widget: "markdown", required: true }
+
+  - name: "podcasts"
+    label: "Podcasts (YouTube)"
+    label_singular: "Episodio de Podcast"
+    folder: "content/podcasts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "Ep. {{episode}} — {{title}} ({{host}})"
+    sortable_fields: ["publishedAt", "episode", "title"]
+    fields:
+      - { label: "Título del episodio", name: "title", widget: "string", required: true }
+      - { label: "Número de episodio", name: "episode", widget: "number", default: 1 }
+      - { label: "Conductor / Invitado", name: "host", widget: "string", default: "Luis Zerendieta" }
+      - { label: "Programa o serie", name: "series", widget: "string", default: "Voces del Istmo" }
+      - { label: "Duración (ej. 45 min)", name: "duration", widget: "string", default: "45 min" }
+      - label: "Fecha de publicación"
+        name: "publishedAt"
+        widget: "datetime"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+      - label: "Liga de YouTube del Podcast"
+        name: "youtubeUrl"
+        widget: "string"
+        required: true
+        hint: "Pega la URL del video o episodio en YouTube."
+      - { label: "Portada personalizada (opcional, si no se usa la de YouTube)", name: "coverImage", widget: "image", required: false }
+      - { label: "Resumen del episodio", name: "excerpt", widget: "text", required: true }
+      - { label: "Notas o descripción ampliada", name: "body", widget: "markdown", required: false }
+
+  - name: "videos"
+    label: "Videos (YouTube)"
+    label_singular: "Video"
+    folder: "content/videos"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{category}} · {{duration}})"
+    sortable_fields: ["publishedAt", "title", "category"]
+    fields:
+      - { label: "Título del video", name: "title", widget: "string", required: true }
+      - label: "Tema / Categoría"
+        name: "category"
+        widget: "select"
+        options:
+          - "Reportajes"
+          - "Documentales"
+          - "Gastronomía"
+          - "Tecnología"
+          - "Turismo"
+          - "Entrevistas"
+        default: "Reportajes"
+      - { label: "Duración (ej. 12:34)", name: "duration", widget: "string", default: "10:00" }
+      - { label: "Autor / Creador", name: "author", widget: "string", default: "Al Aire Producción" }
+      - label: "Fecha de publicación"
+        name: "publishedAt"
+        widget: "datetime"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+      - label: "Liga de Video en YouTube"
+        name: "youtubeUrl"
+        widget: "string"
+        required: true
+        hint: "Pega la liga directa de YouTube (watch, shorts o youtu.be)."
+      - { label: "Miniatura personalizada (opcional)", name: "coverImage", widget: "image", required: false }
+      - { label: "Descripción del video", name: "excerpt", widget: "text", required: true }
+      - { label: "Información adicional", name: "body", widget: "markdown", required: false }
+
+  - name: "musica"
+    label: "Música (Notas y Videos YouTube)"
+    label_singular: "Tema Musical"
+    folder: "content/musica"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{artist}} ({{genre}})"
+    sortable_fields: ["publishedAt", "title", "artist"]
+    fields:
+      - { label: "Título del tema o nota musical", name: "title", widget: "string", required: true }
+      - { label: "Artista o banda", name: "artist", widget: "string", required: true }
+      - label: "Género musical"
+        name: "genre"
+        widget: "select"
+        options:
+          - "Urbano / Rap Sureste"
+          - "Son Jarocho / Fusión"
+          - "Rock / Indie"
+          - "Cumbia / Tropical"
+          - "Pop / Acústico"
+          - "Sesión En Vivo"
+        default: "Sesión En Vivo"
+      - { label: "Ciudad / Origen", name: "origin", widget: "string", default: "Coatzacoalcos, Veracruz" }
+      - { label: "Duración", name: "duration", widget: "string", default: "4:15" }
+      - label: "Fecha de publicación"
+        name: "publishedAt"
+        widget: "datetime"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+      - label: "Video Musical en YouTube"
+        name: "youtubeUrl"
+        widget: "string"
+        required: true
+        hint: "Pega la liga del videoclip o sesión musical en YouTube."
+      - { label: "Portada personalizada (opcional)", name: "coverImage", widget: "image", required: false }
+      - { label: "Resumen de la nota musical", name: "excerpt", widget: "text", required: true }
+      - { label: "Información completa sobre el artista y lanzamiento", name: "body", widget: "markdown", required: true }
+
+  - name: "configuracion"
+    label: "En Vivo, Parrilla y Comunidad"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - label: "Señal En Vivo 24/7"
+        name: "live"
+        file: "content/config/live.json"
+        fields:
+          - { label: "En Vivo Activo", name: "isLive", widget: "boolean", default: true }
+          - { label: "Programa Actual", name: "currentShow", widget: "string" }
+          - { label: "Conductor", name: "host", widget: "string" }
+          - { label: "Descripción breve", name: "description", widget: "text" }
+          - { label: "Liga de Transmisión en YouTube Live", name: "streamUrl", widget: "string", required: false }
+          - { label: "Audiencia conectada", name: "viewerCount", widget: "number", default: 1284 }
+          - { label: "Horario siguiente programa", name: "nextShowTime", widget: "string", default: "17:00 hrs" }
+          - { label: "Siguiente programa", name: "nextShowTitle", widget: "string" }
+          - { label: "Fundadores registrados", name: "foundersCount", widget: "number", default: 342 }
+          - { label: "Meta Club de Fundadores", name: "foundersGoal", widget: "number", default: 500 }
+
+      - label: "Parrilla de Programación"
+        name: "parrilla"
+        file: "content/config/parrilla.json"
+        fields:
+          - label: "Programas del día"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Hora", name: "time", widget: "string" }
+              - { label: "Nombre del programa", name: "title", widget: "string" }
+              - { label: "Categoría", name: "category", widget: "string" }
+              - { label: "Conductor / Descripción", name: "description", widget: "string" }
+              - { label: "En vivo ahora", name: "isLive", widget: "boolean", default: false }
+
+      - label: "Directorio de Comunidad"
+        name: "comunidad"
+        file: "content/config/comunidad.json"
+        fields:
+          - label: "Negocios y Eventos Locales"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Nombre del negocio o evento", name: "name", widget: "string" }
+              - label: "Categoría"
+                name: "category"
+                widget: "select"
+                options: ["Restaurantes", "Comercios", "Servicios", "Eventos"]
+              - { label: "Zona / Dirección", name: "zone", widget: "string" }
+              - { label: "Ciudad", name: "city", widget: "string", default: "Coatzacoalcos" }
+              - { label: "Descripción", name: "description", widget: "text" }
+              - { label: "Teléfono o WhatsApp", name: "contact", widget: "string", required: false }
+              - { label: "Destacado", name: "featured", widget: "boolean", default: false }
+
+      - label: "Reportes Voz Ciudadana"
+        name: "reports"
+        file: "content/config/voz.json"
+        fields:
+          - label: "Reportes"
+            name: "reports"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Zona o Avenida", name: "zone", widget: "string" }
+              - { label: "Municipio", name: "municipality", widget: "string" }
+              - { label: "Categoría", name: "category", widget: "select", options: ["Tráfico y Vías", "Clima", "Servicios", "Eventos"] }
+              - { label: "Descripción", name: "description", widget: "text" }
+              - { label: "Tiempo relativo", name: "timeLabel", widget: "string" }
+              - { label: "Vecinos confirmaron", name: "confirmations", widget: "number", default: 5 }
+              - { label: "Posición X (%) en mapa", name: "x", widget: "number", default: 50 }
+              - { label: "Posición Y (%) en mapa", name: "y", widget: "number", default: 50 }

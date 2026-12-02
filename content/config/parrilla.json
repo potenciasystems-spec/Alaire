@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "time": "16:00",
+      "title": "Coatza al Día",
+      "category": "En vivo ahora",
+      "description": "Con Luis Zerendieta",
+      "isLive": true
+    },
+    {
+      "time": "17:00",
+      "title": "Voces del Istmo",
+      "category": "Podcast",
+      "description": "Comercio local en Minatitlán",
+      "isLive": false
+    },
+    {
+      "time": "19:00",
+      "title": "Sesión Sureste Set",
+      "category": "Música",
+      "description": "Talento urbano de Veracruz",
+      "isLive": false
+    },
+    {
+      "time": "21:00",
+      "title": "Resumen Nocturno",
+      "category": "Cierre",
+      "description": "Lo más relevante del día",
+      "isLive": false
+    }
+  ]
+}

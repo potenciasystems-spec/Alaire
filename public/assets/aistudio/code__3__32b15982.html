@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al Aire — Noticias y Blog Regional (Móvil)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#081229',
+        'brand-cream': '#FAF4EE',
+        'wave-cyan': '#00D2D3',
+        'wave-blue': '#0057FF',
+        'wave-purple': '#6C00FF',
+        'wave-magenta': '#FF007A',
+        'wave-amber': '#FFB800',
+        'live-pulse': '#FF007A',
+        'success': '#0F9D58',
+        'warning': '#D97706',
+        'light-primary': '#081229',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#111B32',
+        'light-on-primary-container': '#DAE2FF',
+        'light-secondary': '#0042C7',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001550',
+        'light-tertiary': '#BB0058',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9E0',
+        'light-on-tertiary-container': '#3F0019',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F6',
+        'light-on-background': '#1B1B1D',
+        'light-surface': '#FAF8F6',
+        'light-surface-dim': '#DCD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F5',
+        'light-surface-container': '#F0EDEF',
+        'light-surface-container-high': '#EAE7EA',
+        'light-surface-container-highest': '#E4E2E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#E2E2EA',
+        'light-on-surface-variant': '#45464D',
+        'light-outline': '#76777E',
+        'light-outline-variant': '#C6C6CE',
+        'light-inverse-surface': '#111B32',
+        'light-inverse-on-surface': '#F3F0F2',
+        'light-inverse-primary': '#BDC6E5',
+        'dark-primary': '#BDC6E5',
+        'dark-on-primary': '#081229',
+        'dark-primary-container': '#081229',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-secondary': '#B6C4FF',
+        'dark-on-secondary': '#00277F',
+        'dark-secondary-container': '#003AB2',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB1C3',
+        'dark-on-tertiary': '#66002C',
+        'dark-tertiary-container': '#3F0019',
+        'dark-on-tertiary-container': '#FFD9E0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1322',
+        'dark-on-background': '#E4E2E4',
+        'dark-surface': '#0D1322',
+        'dark-surface-dim': '#081229',
+        'dark-surface-bright': '#273048',
+        'dark-surface-container-lowest': '#081229',
+        'dark-surface-container-low': '#111B32',
+        'dark-surface-container': '#18223C',
+        'dark-surface-container-high': '#222D4A',
+        'dark-surface-container-highest': '#2D3856',
+        'dark-on-surface': '#F3F0F2',
+        'dark-surface-variant': '#3D4660',
+        'dark-on-surface-variant': '#C6C6CE',
+        'dark-outline': '#8790AD',
+        'dark-outline-variant': '#3D4660',
+        'dark-inverse-surface': '#FAF8F6',
+        'dark-inverse-on-surface': '#1B1B1D',
+        'dark-inverse-primary': '#081229',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Rubik:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Sticky Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <a href="../inicio-en-vivo-movil/InicioEnVivoMovil.html" class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGauv8oPlVZHrs4F_Wqgn8fAvAMD2C2cU4mAlKpOVMe1qI0YTAA2uaZ-M4ICiEWgZezk-ZOfhxkVHAuevBkhwqpYxHrTo92MI_6iJbKwBYkbkTYPljVzyTWNAI9Uw5WqhDSjtRCyhnJHtWiwTEaPgY8ZV1lYRUCM0Bh8qhLpxDovsjXfffoFOvv0NcwpOSIz1jLC0SIaZhfTwa-ZKpoVhCZd7kIG06-ep-6-cTlWgNjXX-6noRmOGm7gcs" alt="Logotipo Al Aire" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary leading-none" data-design-text-token="title-md">Al Aire</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Coatzacoalcos</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-on-tertiary animate-pulse" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">EN VIVO</span>
+          </span>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Activar alertas" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Section Heading -->
+      <section class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Sureste de Veracruz</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-primary text-balance" data-design-text-token="headline-lg-mobile">
+          Noticias y Blog Regional
+        </h1>
+      </section>
+
+      <!-- Horizontal Filter Chips -->
+      <section aria-label="Categorías regionales" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">Todo</span>
+        </button>
+        <!-- COMPONENT: chip-filter -->
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm">Coatzacoalcos</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm">Minatitlán</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm">Blog</span>
+        </button>
+      </section>
+
+      <!-- Featured Story -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrApQy3e7SkKjPSi7gfRrFv74xZXOrmCVEVCyWvYZKq74SLucOoev9IiWJ3JBs2chuZoiqyEk1wCHWid413fUqjeT55DaarTvnKeX3bvLj-bvQbqFeCZ6DNhgEmRWiNlLznilXCKlzd_ryme-BOxTlOyNeZQQxfgrz0cmeyR6poMQYWB0nZB5RbOQPpDZpDrZT_rbC8LUA6YhHRlBPN0LvE1fPqqK1dcCS4f77SRbzTsqSl9rOQ_y3PULih-ShqT" alt="Malecón Costero de Coatzacoalcos" class="w-full h-44 object-cover">
+        <header class="p-gutter-md flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm uppercase" data-design-text-token="label-sm">Nota Principal</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hace 18 min</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-light-primary text-balance" data-design-text-token="title-lg">
+            Nuevo corredor vial en el Malecón de Coatzacoalcos
+          </h2>
+        </header>
+        <div class="px-gutter-md pb-gutter-md">
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Tramos habilitados esta semana y accesos hacia la zona centro y Villa Allende.
+          </p>
+        </div>
+      </article>
+
+      <!-- Direct Alert Capture Card -->
+      <section class="bg-brand-navy text-light-on-primary rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-wave-amber uppercase" data-design-text-token="label-sm">Al Aire Directo</span>
+        <h2 class="font-headline text-title-lg text-light-on-primary text-balance" data-design-text-token="title-lg">
+          Recibe cada nota regional directo en tu WhatsApp
+        </h2>
+        <form id="mobile-blog-form" class="flex flex-col gap-gutter-sm pt-1">
+          <input id="mobile-blog-input" type="text" placeholder="tu@correo.com o 921 123 4567" class="w-full px-gutter-md py-2.5 rounded-md bg-dark-surface-container border border-dark-outline-variant text-light-on-primary placeholder:text-dark-outline font-body text-body-md focus:border-wave-cyan focus:ring-2 focus:ring-wave-cyan focus:outline-none">
+          <button type="submit" class="w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded-md bg-light-tertiary text-light-on-tertiary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Activar alertas gratis</span>
+          </button>
+          <p id="mobile-blog-feedback" class="hidden font-label text-label-sm text-wave-cyan" role="status"></p>
+        </form>
+      </section>
+
+      <!-- Regional Blog & News Feed -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Crónicas del sureste</h2>
+
+        <!-- Card 1: Minatitlán -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzxcHPAQA_Lste6LCNIY3Gm2FbFT3Yp9rQ1pQKcXVrAZMETvgBUNRq_5Werh3IPvr3f6gdU_8Zg5sk2wkGf2BX8KhFhfUGYyvj2sdqzJo_7TkX6XZPaLmG31dX9jcb0LK6Al-9iwaVmsnqiIhOqrtbf2tkwjNJBQAKRq7nkJPvy9h8rCC_A555cCKbEBZtbjVv2XfASfPoP6HCbCZoILmLxJ8xhFAcDXCFZYhWYSVwBl-pK-CjlLKwEsPHNG03TFErTA" alt="Comercios locales en Minatitlán" class="w-full h-40 object-cover">
+          <header class="p-gutter-md flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Blog · Minatitlán</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 min</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+              Negocios independientes que renuevan el centro de Minatitlán
+            </h3>
+          </header>
+          <div class="px-gutter-md pb-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Cafés de especialidad y comercios familiares que apuestan por el consumo local.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2: Acayucan -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU3Rmj3RJISFhYOdrkDYZ74ZqhNUKz6wAWvNCMgL7IIDNwTEIfu3DbCB7qthM8cAAQmODsW7fzqaKqROKCzo1cDG-dzJFj3aPqRXDyYoDGPU49anQjGwaBGUx9zt3CxfxrUlE0V03f4nlDYfooKxV-pQL4DccXuEFMyWNvoFAoIh-ZJi4ILkxXrSsIGVLj9G0p4eYsjWdv6gIGaNufjwFrTIJj5sRdLVIefAT6hgd3tSWHjq8PmnFOm7DtjA17P9QzRQ" alt="Carretera hacia Acayucan" class="w-full h-40 object-cover">
+          <header class="p-gutter-md flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-tertiary uppercase" data-design-text-token="label-sm">Última Hora · Acayucan</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hace 1 h</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+              Conectividad del Istmo: rutas hacia Acayucan y Sayula
+            </h3>
+          </header>
+          <div class="px-gutter-md pb-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Puntos de peaje, mantenimiento carretero y tiempos estimados de traslado.
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation (Shell Parity, Noticias Active) -->
+    <nav aria-label="Navegación móvil" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 flex items-center justify-around">
+      <a href="../inicio-en-vivo-movil/InicioEnVivoMovil.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sensors</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">En Vivo</span>
+      </a>
+      <a href="#noticias" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">newspaper</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Noticias</span>
+      </a>
+      <a href="#voz" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Voz</span>
+      </a>
+      <a href="#club" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">stars</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Club</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('mobile-blog-form');
+      const input = document.getElementById('mobile-blog-input');
+      const feedback = document.getElementById('mobile-blog-feedback');
+      if (form && input && feedback) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (input.value.trim().length < 5) {
+            feedback.textContent = 'Ingresa tu correo o WhatsApp.';
+          } else {
+            feedback.textContent = 'Suscripción activa para notas regionales.';
+            input.value = '';
+          }
+          feedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

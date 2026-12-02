@@ -1,0 +1,589 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al Aire — Inicio 24/7 En Vivo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#081229',
+        'brand-cream': '#FAF4EE',
+        'wave-cyan': '#00D2D3',
+        'wave-blue': '#0057FF',
+        'wave-purple': '#6C00FF',
+        'wave-magenta': '#FF007A',
+        'wave-amber': '#FFB800',
+        'live-pulse': '#FF007A',
+        'success': '#0F9D58',
+        'warning': '#D97706',
+        'light-primary': '#081229',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#111B32',
+        'light-on-primary-container': '#DAE2FF',
+        'light-secondary': '#0042C7',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001550',
+        'light-tertiary': '#BB0058',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9E0',
+        'light-on-tertiary-container': '#3F0019',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F6',
+        'light-on-background': '#1B1B1D',
+        'light-surface': '#FAF8F6',
+        'light-surface-dim': '#DCD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F5',
+        'light-surface-container': '#F0EDEF',
+        'light-surface-container-high': '#EAE7EA',
+        'light-surface-container-highest': '#E4E2E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#E2E2EA',
+        'light-on-surface-variant': '#45464D',
+        'light-outline': '#76777E',
+        'light-outline-variant': '#C6C6CE',
+        'light-inverse-surface': '#111B32',
+        'light-inverse-on-surface': '#F3F0F2',
+        'light-inverse-primary': '#BDC6E5',
+        'dark-primary': '#BDC6E5',
+        'dark-on-primary': '#081229',
+        'dark-primary-container': '#081229',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-secondary': '#B6C4FF',
+        'dark-on-secondary': '#00277F',
+        'dark-secondary-container': '#003AB2',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB1C3',
+        'dark-on-tertiary': '#66002C',
+        'dark-tertiary-container': '#3F0019',
+        'dark-on-tertiary-container': '#FFD9E0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1322',
+        'dark-on-background': '#E4E2E4',
+        'dark-surface': '#0D1322',
+        'dark-surface-dim': '#081229',
+        'dark-surface-bright': '#273048',
+        'dark-surface-container-lowest': '#081229',
+        'dark-surface-container-low': '#111B32',
+        'dark-surface-container': '#18223C',
+        'dark-surface-container-high': '#222D4A',
+        'dark-surface-container-highest': '#2D3856',
+        'dark-on-surface': '#F3F0F2',
+        'dark-surface-variant': '#3D4660',
+        'dark-on-surface-variant': '#C6C6CE',
+        'dark-outline': '#8790AD',
+        'dark-outline-variant': '#3D4660',
+        'dark-inverse-surface': '#FAF8F6',
+        'dark-inverse-on-surface': '#1B1B1D',
+        'dark-inverse-primary': '#081229',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Rubik:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Live Ticker -->
+    <div class="bg-brand-navy text-light-on-primary border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-2 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0 overflow-hidden w-full md:w-auto">
+          <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-light-on-tertiary animate-pulse" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">EN VIVO 24/7</span>
+          </span>
+          <p class="font-body text-body-md text-light-on-primary-container truncate" data-design-text-token="body-md">
+            Coatza al Día con Luis Zerendieta · Tráfico fluido en Puente Coatza I · 29°C
+          </p>
+        </div>
+        <div class="hidden md:flex items-center gap-gutter-md shrink-0">
+          <span class="font-mono text-mono-sm text-wave-cyan tabular-nums" data-design-text-token="mono-sm">1,284 conectados</span>
+          <span class="font-mono text-mono-sm text-light-on-primary-container tabular-nums" data-design-text-token="mono-sm">16:00 hrs · Sureste de Veracruz</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-3 flex items-center justify-between gap-gutter-md">
+        <a href="#inicio" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGauv8oPlVZHrs4F_Wqgn8fAvAMD2C2cU4mAlKpOVMe1qI0YTAA2uaZ-M4ICiEWgZezk-ZOfhxkVHAuevBkhwqpYxHrTo92MI_6iJbKwBYkbkTYPljVzyTWNAI9Uw5WqhDSjtRCyhnJHtWiwTEaPgY8ZV1lYRUCM0Bh8qhLpxDovsjXfffoFOvv0NcwpOSIz1jLC0SIaZhfTwa-ZKpoVhCZd7kIG06-ep-6-cTlWgNjXX-6noRmOGm7gcs" alt="Logotipo Al Aire Producción Audiovisual" class="w-11 h-11 rounded-full object-cover border border-light-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-primary leading-none" data-design-text-token="title-lg">Al Aire</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sureste de Veracruz</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#en-vivo" class="font-label text-label-lg text-light-primary border-b-2 border-light-tertiary pb-1" data-design-text-token="label-lg">En Vivo 24/7</a>
+          <a href="#noticias" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Noticias</a>
+          <a href="#podcasts" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Podcasts</a>
+          <a href="#voz-ciudadana" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Voz Ciudadana</a>
+          <a href="#guia-vip" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Guía VIP</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Activar alertas" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#club-fundadores" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Club de Fundadores</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- HERO: 24/7 Live Stage + Live Schedule & Citizen Pulse -->
+      <section id="en-vivo" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Broadcast Stage (8 cols) -->
+        <div class="lg:col-span-8 bg-brand-navy text-light-on-primary rounded-xl overflow-hidden border border-dark-outline-variant flex flex-col justify-between">
+          <div class="relative aspect-video w-full overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmkkV0em7ued4Qy0-12YXg9atysxr1lVhvoxwXA1LPDUURXpCGHeKUWt6Zb2uMj3q2mnp2IdKm574W-hlpdCgvrY8jtjX77oosMHFZ_-ZGL_wHHf9m-sqEvX4J8oSIytZrqCPo0j4JKu-snQHFsxgbxPvbbOgYyqvUx14Kao-qZknsbn25g3sdnxj_G4M9htbTbZ5PaBJ6zMF55d6hOoWqA6aF8ilcihNtmmWSgyPiNhkOIZE_Iaj1kUaFWTTR1MHephNp" alt="Transmisión en vivo desde el estudio de Al Aire en Coatzacoalcos" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/80 to-brand-navy/20"></div>
+
+            <!-- Top overlay status -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm whitespace-nowrap">
+                  <span class="w-2 h-2 rounded-full bg-light-on-tertiary animate-pulse" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">AL AIRE 24/7</span>
+                </span>
+                <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-brand-navy/90 border border-dark-outline-variant font-mono text-mono-sm text-light-on-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">
+                  1,284 viendo ahora
+                </span>
+              </div>
+
+              <!-- Equalizer Spectrum Accent -->
+              <div class="flex items-end gap-1 h-6 px-2.5 py-1 rounded-full bg-brand-navy/90 border border-dark-outline-variant" aria-hidden="true">
+                <span class="w-1 h-2.5 rounded-full bg-wave-cyan"></span>
+                <span class="w-1 h-4 rounded-full bg-wave-blue"></span>
+                <span class="w-1 h-5 rounded-full bg-wave-purple"></span>
+                <span class="w-1 h-3.5 rounded-full bg-wave-magenta"></span>
+                <span class="w-1 h-2 rounded-full bg-wave-amber"></span>
+              </div>
+            </div>
+
+            <!-- Bottom overlay info -->
+            <div class="absolute bottom-4 left-4 right-4 md:left-6 md:right-6 flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1.5 max-w-xl min-w-0">
+                <span class="font-label text-label-sm text-light-on-primary-container uppercase" data-design-text-token="label-sm">En vivo · Coatzacoalcos</span>
+                <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+                  Coatza al Día: Pulso del Sureste
+                </h1>
+                <p class="hidden sm:block font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+                  Noticias locales sin filtros, entrevistas con creadores de la región y reportes ciudadanos en tiempo real.
+                </p>
+              </div>
+              <button type="button" class="shrink-0 self-start md:self-auto inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-on-primary text-brand-navy font-label text-label-lg hover:bg-brand-cream transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg">Escuchar en segundo plano</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage Footer Bar -->
+          <div class="px-gutter-lg py-3 bg-dark-surface-container-low border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">A las 17:00 hrs:</span>
+              <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Podcast Voces del Istmo (Ep. 42)</span>
+            </div>
+            <a href="#club-fundadores" class="inline-flex items-center gap-1.5 font-label text-label-sm text-wave-amber hover:underline" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">bolt</span>
+              <span>Alerta por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Schedule & Voz Ciudadana (4 cols) -->
+        <aside id="voz-ciudadana" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-3">
+            <div class="flex items-center gap-gutter-sm" role="tablist" aria-label="Actividad en tiempo real">
+              <button type="button" role="tab" aria-selected="true" data-tab-target="panel-parrilla" class="tab-btn px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-sm">Parrilla 24/7</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab-target="panel-voz" class="tab-btn px-3 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-sm">Voz Ciudadana</span>
+              </button>
+            </div>
+            <span class="font-mono text-mono-sm text-light-tertiary tabular-nums" data-design-text-token="mono-sm">4 activos</span>
+          </div>
+
+          <!-- Tab Panel 1: Parrilla 24/7 -->
+          <div id="panel-parrilla" class="tab-panel flex-1 flex flex-col gap-gutter-sm">
+            <div class="p-3 rounded-lg bg-light-tertiary-container border border-light-outline-variant flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-tertiary-container uppercase" data-design-text-token="label-sm">En vivo ahora</span>
+                <p class="font-title text-title-md text-light-on-tertiary-container" data-design-text-token="title-md">Coatza al Día</p>
+                <span class="font-body text-body-md text-light-on-tertiary-container" data-design-text-token="body-md">Con Luis Zerendieta</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-tertiary-container tabular-nums" data-design-text-token="mono-sm">16:00</span>
+            </div>
+
+            <div class="p-3 rounded-lg bg-light-surface-container-low flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Podcast</span>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Voces del Istmo</p>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Comercio local en Minatitlán</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">17:00</span>
+            </div>
+
+            <div class="p-3 rounded-lg bg-light-surface-container-low flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Música</span>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sesión Sureste Set</p>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Talento urbano de Veracruz</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19:00</span>
+            </div>
+
+            <div class="p-3 rounded-lg bg-light-surface-container-low flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Cierre</span>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Resumen Nocturno</p>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Lo más relevante del día</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">21:00</span>
+            </div>
+          </div>
+
+          <!-- Tab Panel 2: Voz Ciudadana (hidden by default) -->
+          <div id="panel-voz" class="tab-panel hidden flex-1 flex flex-col gap-gutter-sm">
+            <div class="p-3 rounded-lg bg-light-surface-container-low flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Puente Coatza I</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hace 6 min</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Circulación fluida en ambos sentidos hacia Allende.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-light-surface-container-low flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">Col. Petrolera · Tráfico</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hace 14 min</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Obra vial en Av. Universidad, tomar carril izquierdo.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-light-surface-container-low flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Malecón Costero</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hace 22 min</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Brisa moderada y buena visibilidad para correr.</p>
+            </div>
+          </div>
+
+          <!-- Bottom action -->
+          <div class="pt-2 border-t border-light-outline-variant">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-lg">Enviar reporte</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Filter Bar: Formats & Municipalities -->
+      <section aria-label="Filtros de contenido" class="flex flex-wrap items-center justify-between gap-gutter-md py-2 border-y border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: chip-action -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Todo Al Aire</span>
+          </button>
+
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg text-wave-blue" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-sm">Noticias</span>
+          </button>
+
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg text-wave-purple" aria-hidden="true">podcasts</span>
+            <span data-design-text-token="label-sm">Podcasts</span>
+          </button>
+
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg text-wave-magenta" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-sm">Creadores</span>
+          </button>
+
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg text-wave-amber" aria-hidden="true">music_note</span>
+            <span data-design-text-token="label-sm">Música</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Zona:</span>
+          <!-- COMPONENT: chip-filter-selected -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Coatzacoalcos</span>
+          </button>
+          <!-- COMPONENT: chip-filter -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Minatitlán</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Acayucan</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Lead Magnet Banner: Club de Fundadores + Alerta WhatsApp -->
+      <section id="club-fundadores" class="bg-brand-cream border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="px-3 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm uppercase" data-design-text-token="label-sm">Club de Fundadores · 342 / 500</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Sorteo $1,000 MXN</span>
+          </div>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance" data-design-text-token="headline-lg">
+            Recibe las 3 noticias clave del sureste en tu WhatsApp y participa por $1,000 MXN
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Sin depender de algoritmos. Sé de los primeros 500 Fundadores de Al Aire, recibe alertas de tráfico y clima, y desbloquea la Guía VIP y entrevistas sin cortes.
+          </p>
+        </div>
+
+        <form id="whatsapp-form" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Tu número de WhatsApp (10 dígitos)</span>
+            <input id="whatsapp-input" type="tel" inputmode="numeric" placeholder="921 123 4567" aria-describedby="whatsapp-hint" class="w-full px-gutter-md py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-secondary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            <span id="whatsapp-hint" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Cero spam. Solo alertas locales verificadas cada mañana.</span>
+          </label>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Unirme al Club y recibir alertas</span>
+          </button>
+          <p id="whatsapp-feedback" class="hidden font-label text-label-sm text-light-secondary" role="status"></p>
+        </form>
+      </section>
+
+      <!-- Editorial & Exclusive Content Grid -->
+      <section id="noticias" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Lo que está pasando hoy</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Noticias regionales, entrevistas sin censura de algoritmos y utilidades para el sur de Veracruz.</p>
+          </div>
+          <a href="#archivo" class="font-label text-label-lg text-light-secondary hover:underline" data-design-text-token="label-lg">Ver todo el archivo</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Card 1: Regional News -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrApQy3e7SkKjPSi7gfRrFv74xZXOrmCVEVCyWvYZKq74SLucOoev9IiWJ3JBs2chuZoiqyEk1wCHWid413fUqjeT55DaarTvnKeX3bvLj-bvQbqFeCZ6DNhgEmRWiNlLznilXCKlzd_ryme-BOxTlOyNeZQQxfgrz0cmeyR6poMQYWB0nZB5RbOQPpDZpDrZT_rbC8LUA6YhHRlBPN0LvE1fPqqK1dcCS4f77SRbzTsqSl9rOQ_y3PULih-ShqT" alt="Malecón de Coatzacoalcos al atardecer" class="w-full h-48 object-cover">
+            <header class="p-gutter-md flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Noticias · Coatza</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hace 18 min</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                Nuevo corredor vial y mejoras en el Malecón Costero
+              </h3>
+            </header>
+            <div class="px-gutter-md pb-gutter-md flex-1">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Conoce los tramos habilitados esta semana y los horarios recomendados para circular sin contratiempos.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2: Exclusive Uncensored Interview (Lead Magnet) -->
+          <!-- COMPONENT: card-action -->
+          <article id="podcasts" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwOPgJDS4g72OFHsbqVMPkcxzGaLGpHjsDGAgwTl90_lVqCdB737mw4nlHX0YH3HKsaUMyyy8d6iAjmoR-aZ-q1ThKjPQdJvS92HCYP7SO0OKOsgZZZgVRb45CtDmsJkTkq3ITxm4p1wIKsMm2yisZc6YWlmo0h6SgN5JOE4BExyeZg8an19AtKbFQdJk7Upd2ktbtIGI9a0o2jBfLnsYSOwExsOXCG8NqhtJe_GBMVlcQ7s4gRKIm9JaHS2-U" alt="Grabación de entrevista exclusiva en estudio Al Aire" class="w-full h-48 object-cover">
+              <header class="p-gutter-md flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-tertiary uppercase" data-design-text-token="label-sm">Sin censura</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">32 min</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                  Entrevista completa: Creadores del Istmo
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  En redes solo viste 1 minuto. Regístrate gratis para ver el episodio completo sin cortes.
+                </p>
+              </header>
+            </div>
+            <footer class="p-gutter-md pt-0">
+              <a href="#club-fundadores" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock_open</span>
+                <span data-design-text-token="label-lg">Desbloquear episodio</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 3: Guía VIP del Sur de Veracruz -->
+          <!-- COMPONENT: card-action -->
+          <article id="guia-vip" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrATCy795N2TV9xjh7Eyv-6DAf_xodoiDyrRQ1s4erSb__1vnDXKyw07eKM1w5NA8tf4CYV1Zv127CbvXrMd38d02I1RLzfR8UQmzyHccmeLLtXQxA9wC4DqnB-unHYIVq7oqBg7HMyWMMur2x39oTjsJ4dpXjKG-O8q25XBxGhfoZDmdUL53veV7E_KNK7QfRsGxA-M3vymwnn7csYL8kvQ_C_VgFqDvT3pbF_Q_ebb33z15D-O2ZRl2V84" alt="Gastronomía y lugares recomendados en el Sur de Veracruz" class="w-full h-48 object-cover">
+              <header class="p-gutter-md flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Utilidad · Gratis</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Guía 2026</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                  Guía VIP del Sur de Veracruz
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Los 20 mejores lugares en Coatzacoalcos, Minatitlán y Acayucan + teléfonos de emergencia.
+                </p>
+              </header>
+            </div>
+            <footer class="p-gutter-md pt-0">
+              <a href="#club-fundadores" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg">Obtener Guía VIP gratis</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant mt-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">Al Aire · Producción Audiovisual</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Coatzacoalcos · Minatitlán · Acayucan</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#marcas" class="font-label text-label-sm text-light-secondary hover:underline" data-design-text-token="label-sm">Anúnciate con 90% de alcance garantizado</a>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Señal 24/7</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab-target');
+          tabButtons.forEach((b) => {
+            b.setAttribute('aria-selected', 'false');
+            b.className = 'tab-btn px-3 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change whitespace-nowrap';
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'tab-btn px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change whitespace-nowrap';
+          tabPanels.forEach((panel) => {
+            if (panel.id === targetId) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const form = document.getElementById('whatsapp-form');
+      const input = document.getElementById('whatsapp-input');
+      const feedback = document.getElementById('whatsapp-feedback');
+      if (form && input && feedback) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = input.value.trim();
+          if (val.length < 10) {
+            feedback.textContent = 'Ingresa tu número de WhatsApp a 10 dígitos para activar tus alertas.';
+            feedback.className = 'font-label text-label-sm text-light-error';
+          } else {
+            feedback.textContent = 'Listo. Quedaste registrado en el Club de Fundadores y alertas de WhatsApp.';
+            feedback.className = 'font-label text-label-sm text-light-secondary';
+            input.value = '';
+          }
+          feedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
