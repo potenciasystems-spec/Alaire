@@ -151,7 +151,7 @@ export default function App() {
     }
 
     const sectionTitles: Record<NavSection, string> = {
-      'en-vivo': `${base} — Plataforma Digital y En Vivo 24/7`,
+      'en-vivo': `${base} — en vivo 24/7`,
       noticias: `Noticias | ${base}`,
       podcasts: `Podcasts | ${base}`,
       videos: `Videos | ${base}`,
