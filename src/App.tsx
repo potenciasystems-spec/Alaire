@@ -106,17 +106,20 @@ export default function App() {
   );
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
 
-  const navigate = useCallback((path: string) => {
-    const normalized = path.startsWith('/') ? path : `/${path}`;
-    if (typeof window !== 'undefined' && window.location.pathname !== normalized) {
-      window.history.pushState({}, '', normalized);
-    }
-    setRoute(parseRoute(normalized));
-    setSelectedArticle(null);
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
+  const navigate = useCallback(
+    (path: string, options?: { skipScrollTop?: boolean }) => {
+      const normalized = path.startsWith('/') ? path : `/${path}`;
+      if (typeof window !== 'undefined' && window.location.pathname !== normalized) {
+        window.history.pushState({}, '', normalized);
+      }
+      setRoute(parseRoute(normalized));
+      setSelectedArticle(null);
+      if (typeof window !== 'undefined' && !options?.skipScrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    []
+  );
 
   useEffect(() => {
     const handlePopState = () => {
@@ -336,15 +339,34 @@ export default function App() {
     });
   };
 
-  const handleOpenClub = () => {
-    navigate('/');
-    window.setTimeout(() => {
-      const el = document.getElementById('club-fundadores');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 60);
-  };
+  const handleOpenClub = useCallback(() => {
+    if (route.section !== 'en-vivo') {
+      navigate('/', { skipScrollTop: true });
+    } else {
+      setSelectedArticle(null);
+    }
 
-  const handleJoinClub = () => {
+    let attempts = 0;
+    const tryScroll = () => {
+      const el = document.getElementById('club-fundadores');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const nameField = document.getElementById('club-nombre-input') as HTMLInputElement | null;
+        if (nameField) {
+          window.setTimeout(() => nameField.focus({ preventScroll: true }), 450);
+        }
+        return;
+      }
+      attempts += 1;
+      if (attempts < 15) {
+        window.requestAnimationFrame(tryScroll);
+      }
+    };
+
+    window.requestAnimationFrame(tryScroll);
+  }, [route.section, navigate]);
+
+  const handleJoinClub = (_member: { name: string; phone: string }) => {
     setFoundersCount((prev) => {
       const next = prev + 1;
       try {

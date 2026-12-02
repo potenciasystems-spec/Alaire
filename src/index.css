@@ -208,6 +208,45 @@ html.dark[data-contrast="high"] {
   animation: popInCard 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
+@keyframes clubCardGlow {
+  0%, 100% {
+    box-shadow: 0 8px 28px -8px rgba(255, 0, 122, 0.22), 0 0 0 1px rgba(255, 0, 122, 0.18);
+  }
+  50% {
+    box-shadow: 0 14px 38px -6px rgba(0, 210, 211, 0.32), 0 0 0 2px rgba(0, 210, 211, 0.38);
+  }
+}
+
+.club-loop-card {
+  animation: clubCardGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes clubBtnShine {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.club-btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: clubBtnShine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
   .live-blob,
@@ -217,7 +256,9 @@ html.dark[data-contrast="high"] {
   .play-beat,
   .float-gentle,
   .shimmer-strip,
-  .pop-in-card {
+  .pop-in-card,
+  .club-loop-card,
+  .club-btn-shine::after {
     animation: none !important;
   }
   *, *::before, *::after {

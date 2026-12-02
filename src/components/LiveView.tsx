@@ -24,7 +24,7 @@ interface LiveViewProps {
   citizenReports: CitizenReport[];
   articles: Article[];
   foundersCount: number;
-  onJoinClub: (phone: string) => void;
+  onJoinClub: (member: { name: string; phone: string }) => void;
   onSelectArticle: (article: Article) => void;
   onNavigate: (path: string) => void;
 }
@@ -42,6 +42,7 @@ export function LiveView({
   const [rightTab, setRightTab] = useState<'parrilla' | 'voz'>('parrilla');
   const [isPlayingStream, setIsPlayingStream] = useState(false);
   const [liveViewers, setLiveViewers] = useState(liveConfig.viewerCount);
+  const [nameInput, setNameInput] = useState('');
   const [whatsappInput, setWhatsappInput] = useState('');
   const [whatsappFeedback, setWhatsappFeedback] = useState<{
     type: 'success' | 'error';
@@ -65,7 +66,15 @@ export function LiveView({
 
   const handleClubSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanName = nameInput.trim();
     const digits = whatsappInput.replace(/\D/g, '');
+    if (cleanName.length < 2) {
+      setWhatsappFeedback({
+        type: 'error',
+        message: 'Ingresa tu nombre para registrarte en el Club de Fundadores.',
+      });
+      return;
+    }
     if (digits.length < 10) {
       setWhatsappFeedback({
         type: 'error',
@@ -73,11 +82,12 @@ export function LiveView({
       });
       return;
     }
-    onJoinClub(digits);
+    onJoinClub({ name: cleanName, phone: digits });
+    setNameInput('');
     setWhatsappInput('');
     setWhatsappFeedback({
       type: 'success',
-      message: 'Listo. Quedaste registrado en el Club de Fundadores y alertas por WhatsApp.',
+      message: `Listo, ${cleanName}. Quedaste registrado en el Club de Fundadores y alertas por WhatsApp.`,
     });
   };
 
@@ -357,10 +367,19 @@ export function LiveView({
       {/* LEAD MAGNET: Club de Fundadores + Alerta WhatsApp */}
       <section
         id="club-fundadores"
-        className="relative overflow-hidden bg-brand-cream dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+        className="scroll-mt-24 club-loop-card relative overflow-hidden bg-brand-cream dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
       >
-        <div className="absolute top-0 left-0 right-0 h-1 shimmer-strip" aria-hidden="true" />
-        <div className="lg:col-span-7 flex flex-col gap-3">
+        <div className="absolute top-0 left-0 right-0 h-1.5 shimmer-strip" aria-hidden="true" />
+        <div
+          className="live-blob w-52 h-52 bg-wave-magenta/20 -top-20 -right-12"
+          aria-hidden="true"
+        />
+        <div
+          className="live-blob w-48 h-48 bg-wave-cyan/20 -bottom-20 -left-12"
+          style={{ animationDelay: '-9s' }}
+          aria-hidden="true"
+        />
+        <div className="lg:col-span-7 relative z-10 flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
             <span className="inline-flex items-center gap-1.5 text-light-tertiary dark:text-wave-magenta float-gentle">
               <Zap className="w-3.5 h-3.5" aria-hidden="true" />
@@ -383,8 +402,22 @@ export function LiveView({
 
         <form
           onSubmit={handleClubSubmit}
-          className="lg:col-span-5 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-5 flex flex-col gap-4"
+          className="lg:col-span-5 relative z-10 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-xl p-5 flex flex-col gap-3.5"
         >
+          <label className="flex flex-col gap-1.5">
+            <span className="text-xs font-semibold text-light-on-surface dark:text-dark-on-surface">
+              Tu nombre completo
+            </span>
+            <input
+              id="club-nombre-input"
+              type="text"
+              value={nameInput}
+              onChange={(e) => setNameInput(e.target.value)}
+              placeholder="Ej. Sofía Hernández"
+              className="w-full px-4 py-2.5 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline text-sm focus:border-light-secondary dark:focus:border-wave-cyan focus:outline-none"
+            />
+          </label>
+
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-semibold text-light-on-surface dark:text-dark-on-surface">
               Tu número de WhatsApp (10 dígitos)
@@ -404,7 +437,7 @@ export function LiveView({
 
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-light-primary dark:bg-wave-blue text-white text-sm font-semibold hover:opacity-95 transition-opacity"
+            className="club-btn-shine relative overflow-hidden w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-light-primary dark:bg-wave-blue text-white text-sm font-semibold hover:opacity-95 transition-opacity"
           >
             Unirme al Club y recibir alertas
           </button>
