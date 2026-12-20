@@ -15,7 +15,7 @@ tags:
   - Coatzacoalcos
   - Sureste
 ---
-Coatzacoalcos, Ver , 20 de Diciembre 2026Con un ambiente de alegría, entusiasmo y auténtico espíritu navideño, los habitantes de la colonia Catemaco celebraron su Gran Posada Navideña y convivencia de fin de año, una festividad que tuvo como principal ingrediente la unidad, la amistad y el reconocimiento al esfuerzo colectivo de quienes, durante más de 15 años, han contribuido a la formación y consolidación de este importante sector popular de Coatzacoalcos.
+Coatzacoalcos, Ver , 20 de Diciembre 2026 Con un ambiente de alegría, entusiasmo y auténtico espíritu navideño, los habitantes de la colonia Catemaco celebraron su Gran Posada Navideña y convivencia de fin de año, una festividad que tuvo como principal ingrediente la unidad, la amistad y el reconocimiento al esfuerzo colectivo de quienes, durante más de 15 años, han contribuido a la formación y consolidación de este importante sector popular de Coatzacoalcos.
 
 La celebración fue encabezada por las reconocidas líderes vecinales Concepción Chigo Cruz y la licenciada Estrella de Jesús Chigo, quienes han desempeñado una importante labor en favor de las familias de esta colonia, impulsando la organización, la participación ciudadana y el trabajo en equipo para seguir construyendo mejores condiciones para sus habitantes.
 
